@@ -16,3 +16,7 @@
 <br>
 
 <img src="./assets/divider.svg" width="100%" alt="">
+
+<br>
+
+<img src="./assets/contribuicoes.svg" width="100%" alt="Gráfico de contribuições">
