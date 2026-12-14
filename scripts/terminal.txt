@@ -1,0 +1,5 @@
+$ whoami
+> estudante de Ciência da Computação na UFV, em Viçosa, MG (2026-atual).
+> técnica em Informática no IFMG — Ponte Nova (2022-2024).
+$ ls ./stack
+java/   python/   c++/
