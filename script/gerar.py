@@ -69,8 +69,8 @@ def linguagens(user):
     return moldura(fim + 69, "Principais linguagens", s)
 
 if __name__ == "__main__":
-    with open("terminal.txt", encoding="utf-8") as f:
+    with open("scripts/terminal.txt", encoding="utf-8") as f:
         texto = f.read()
-    for nome, svg in [("terminal.svg", terminal(texto)), ("linguagens.svg", linguagens(buscar()))]:
+    for nome, svg in [("assets/terminal.svg", terminal(texto)), ("assets/linguagens.svg", linguagens(buscar()))]:
         with open(nome, "w", encoding="utf-8") as f:
             f.write(svg)
