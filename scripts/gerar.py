@@ -7,17 +7,16 @@ CORES = {"Java": "#7c3aed", "Python": "#d63a9b", "C++": "#fbcfe8"}
 EXTRAS = ["#a78bfa", "#f472b6", "#c4b5fd"]
 IGNORAR = set()  # ex.: {"HTML", "CSS", "Makefile"}
 
-# Escala de cores dos quadradinhos (do 0 até o máximo de commits no dia)
 ESCALA_CALENDARIO = ["#21262d", "#581c87", "#86198f", "#db2777", "#f472b6"]
 
-QUERY = """query($login: String!) { user(login: $login) {
+QUERY = """query($login: String!) { user(login:$login) {
   contributionsCollection {
     contributionCalendar {
       totalContributions
       weeks { contributionDays { contributionCount } }
     }
   }
-  repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+  repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
     nodes { languages(first: 20) { edges { size node { name } } } } } } }"""
 
 def buscar():
@@ -83,7 +82,6 @@ def contribuicoes(user):
          f'<text x="21" y="36" font-weight="700" fill="#f472b6">{total} contribuições no último ano</text>'
          f'<text x="745" y="36" text-anchor="end">atividade diária</text></g>\n')
 
-    # Grade 52 colunas x 7 dias ajustada à largura de 724px (21 até 745)
     passo_x = 724 / len(semanas)
     tam = 10.5
     for col, semana in enumerate(semanas):
@@ -98,7 +96,6 @@ def contribuicoes(user):
             y = 54 + lin * 14
             s += f'<rect x="{x:.1f}" y="{y}" width="{tam}" height="{tam}" rx="2.5" fill="{cor}"/>\n'
 
-    # Legenda "Menos [][][][][] Mais" no canto inferior direito
     s += f'<g font-family="{SANS}" font-size="11" fill="#8b949e"><text x="642" y="168" text-anchor="end">Menos</text>'
     for idx, cor in enumerate(ESCALA_CALENDARIO):
         s += f'<rect x="{648 + idx * 14}" y="159" width="10" height="10" rx="2" fill="{cor}"/>'
@@ -113,8 +110,4 @@ if __name__ == "__main__":
     saidas = [
         ("assets/terminal.svg", terminal(texto)),
         ("assets/linguagens.svg", linguagens(u)),
-        ("assets/contribuicoes.svg", contribuicoes(u)),
-    ]
-    for nome, svg in saidas:
-        with open(nome, "w", encoding="utf-8") as f:
-            f.write(svg)
+        ("assets/contribuicoes.svg", contribuicoes(u
