@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="142" viewBox="0 0 766 142" role="img" aria-label="$ whoami
+&gt; estudante de Ciência da Computação na UFV, em Viçosa, MG (2026-atual).
+&gt; técnica em Informática no IFMG — Ponte Nova (2022-2024).
+$ ls ./stack
+java/   python/   c++/
+">
+<rect x="0.5" y="0.5" width="765" height="141" rx="6" fill="#161b22" stroke="#30363d"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#e6edf3" xml:space="preserve">
+<text x="16" y="32"><tspan fill="#f472b6">denyse@freitas:~$</tspan> whoami</text>
+<text x="16" y="54" fill="#e6edf3">&gt; estudante de Ciência da Computação na UFV, em Viçosa, MG (2026-atual).</text>
+<text x="16" y="76" fill="#e6edf3">&gt; técnica em Informática no IFMG — Ponte Nova (2022-2024).</text>
+<text x="16" y="98"><tspan fill="#f472b6">denyse@freitas:~$</tspan> ls ./stack</text>
+<text x="16" y="120" fill="#c4b5fd">java/   python/   c++/</text>
+</g>
+</svg>

@@ -2,50 +2,17 @@
 
 <div align="center">
 
-[![Linkedin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/denyse-freitas-santos-50779b293/)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:denysefreitasantos@gmail.com)
-</div>
-
-<div align="center">
-
-### 👩🏻‍💻 Sobre mim | About me
-<hr>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-BE185D?style=for-the-badge)](https://www.linkedin.com/in/denysefreitas)
+[![Gmail](https://img.shields.io/badge/Gmail-BE185D?style=for-the-badge&logo=gmail&logoColor=white)](mailto:denysefreitasantos@gmail.com)
 
 </div>
 
-<div style="text-align: justify;">
-
-`PT-BR`
- Me chamo <strong>Denyse Freitas Santos</strong>, tenho 20 anos e sou natural de Minas Gerais, mas fui criada no Espírito Santo. Em 2022, retornei a Minas para cursar o ensino médio integrado ao <strong>Curso Técnico em Informática</strong> no <strong>IFMG — Campus Ponte Nova</strong>. Atualmente, sou estudante de Ciência da Computação na Universidade Federal de Viçosa (UFV).
-
- <br>
-
-  `US` My name is <strong>Denyse Freitas Santos</strong>, I am 20 years old and I was born in Minas Gerais, but I was raised in Espírito Santo. In 2022, I returned to Minas to attend high school integrated with the <strong>Technical Course in Information Technology</strong> at <strong>IFMG — Ponte Nova Campus</strong>. Currently, I am a Computer Science student at the Federal University of Viçosa (UFV).
-
-</div>
-
-***
-
-### 🖥️ Tecnologias | Technologies
-
-<div align="center">
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-239120?style=for-the-badge&logo=html5&logoColor=white)
-</div>
-
-***
-
-### 🖥️ Estatísticas | Statistics
-
-<div align="center">
- 
-<img src="./profile/stats.svg" height = "160" />
-<img hspace = 10 src="./profile/top-langs.svg" height = "160" />
-
-</div>
+<img src="./assets/terminal.svg" width="100%" alt="Terminal com meu perfil">
 
 <br>
 
-***
+<img src="./assets/linguagens.svg" width="100%" alt="Principais linguagens">
+
+<br>
+
+<img src="./assets/divider.svg" width="100%" alt="">
