@@ -5,11 +5,11 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 CORES = {"Java": "#7c3aed", "Python": "#d63a9b", "C++": "#fbcfe8"}
 EXTRAS = ["#a78bfa", "#f472b6", "#c4b5fd"]
-IGNORAR = set()  # ex.: {"HTML", "CSS", "Makefile"}
+IGNORAR = set()
 
 ESCALA_CALENDARIO = ["#21262d", "#581c87", "#86198f", "#db2777", "#f472b6"]
 
-QUERY = """query($login: String!) { user(login:$login) {
+QUERY = """query($login: String!) { user(login: $login) {
   contributionsCollection {
     contributionCalendar {
       totalContributions
@@ -110,4 +110,8 @@ if __name__ == "__main__":
     saidas = [
         ("assets/terminal.svg", terminal(texto)),
         ("assets/linguagens.svg", linguagens(u)),
-        ("assets/contribuicoes.svg", contribuicoes(u
+        ("assets/contribuicoes.svg", contribuicoes(u)),
+    ]
+    for nome, svg in saidas:
+        with open(nome, "w", encoding="utf-8") as f:
+            f.write(svg)
