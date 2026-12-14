@@ -7,15 +7,24 @@ CORES = {"Java": "#7c3aed", "Python": "#d63a9b", "C++": "#fbcfe8"}
 EXTRAS = ["#a78bfa", "#f472b6", "#c4b5fd"]
 IGNORAR = set()  # ex.: {"HTML", "CSS", "Makefile"}
 
+# Escala de cores dos quadradinhos (do 0 até o máximo de commits no dia)
+ESCALA_CALENDARIO = ["#21262d", "#581c87", "#86198f", "#db2777", "#f472b6"]
+
 QUERY = """query($login: String!) { user(login: $login) {
-  contributionsCollection { contributionCalendar { totalContributions } }
+  contributionsCollection {
+    contributionCalendar {
+      totalContributions
+      weeks { contributionDays { contributionCount } }
+    }
+  }
   repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
     nodes { languages(first: 20) { edges { size node { name } } } } } } }"""
 
 def buscar():
+    token = os.environ.get("GH_TOKEN") or os.environ["GITHUB_TOKEN"]
     corpo = json.dumps({"query": QUERY, "variables": {"login": os.environ["GITHUB_REPOSITORY_OWNER"]}})
     req = urllib.request.Request("https://api.github.com/graphql", corpo.encode(),
-                                 {"Authorization": "bearer " + os.environ["GITHUB_TOKEN"]})
+                                 {"Authorization": "bearer " + token})
     with urllib.request.urlopen(req) as r:
         resposta = json.load(r)
     if "errors" in resposta:
@@ -61,16 +70,51 @@ def linguagens(user):
         lista += (f'<circle cx="26" cy="{y-5}" r="5" fill="{cor}"/><text x="39" y="{y}">{escape(nome)}</text>'
                   f'<text x="745" y="{y}" text-anchor="end" fill="#8b949e">{pct}</text>\n')
     fim = 89 + 24 * len(top)
-    n = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-    s += (f'<g font-family="{MONO}" font-size="13" fill="#e6edf3">\n{lista}</g>\n'
-          f'<line x1="21" x2="745" y1="{fim-1}" y2="{fim-1}" stroke="#30363d"/>\n'
-          f'<text x="21" y="{fim+40}" font-family="{SANS}" font-size="13" fill="#8b949e">'
-          f'<tspan font-size="24" font-weight="700" fill="#f472b6">{n}</tspan><tspan dx="10">contribuições no último ano</tspan></text>\n')
-    return moldura(fim + 69, "Principais linguagens", s)
+    s += f'<g font-family="{MONO}" font-size="13" fill="#e6edf3">\n{lista}</g>\n'
+    return moldura(fim + 12, "Principais linguagens", s)
+
+def contribuicoes(user):
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    total = cal["totalContributions"]
+    semanas = cal["weeks"][-52:]
+    max_dia = max((d["contributionCount"] for w in semanas for d in w["contributionDays"]), default=1) or 1
+
+    s = (f'<g font-family="{SANS}" font-size="13" fill="#8b949e">'
+         f'<text x="21" y="36" font-weight="700" fill="#f472b6">{total} contribuições no último ano</text>'
+         f'<text x="745" y="36" text-anchor="end">atividade diária</text></g>\n')
+
+    # Grade 52 colunas x 7 dias ajustada à largura de 724px (21 até 745)
+    passo_x = 724 / len(semanas)
+    tam = 10.5
+    for col, semana in enumerate(semanas):
+        for lin, dia in enumerate(semana["contributionDays"]):
+            qtd = dia["contributionCount"]
+            if qtd == 0:
+                cor = ESCALA_CALENDARIO[0]
+            else:
+                nivel = min(4, 1 + int(3.99 * qtd / max_dia))
+                cor = ESCALA_CALENDARIO[nivel]
+            x = 21 + col * passo_x
+            y = 54 + lin * 14
+            s += f'<rect x="{x:.1f}" y="{y}" width="{tam}" height="{tam}" rx="2.5" fill="{cor}"/>\n'
+
+    # Legenda "Menos [][][][][] Mais" no canto inferior direito
+    s += f'<g font-family="{SANS}" font-size="11" fill="#8b949e"><text x="642" y="168" text-anchor="end">Menos</text>'
+    for idx, cor in enumerate(ESCALA_CALENDARIO):
+        s += f'<rect x="{648 + idx * 14}" y="159" width="10" height="10" rx="2" fill="{cor}"/>'
+    s += '<text x="722" y="168">Mais</text></g>\n'
+
+    return moldura(184, f"{total} contribuições no último ano", s)
 
 if __name__ == "__main__":
     with open("scripts/terminal.txt", encoding="utf-8") as f:
         texto = f.read()
-    for nome, svg in [("assets/terminal.svg", terminal(texto)), ("assets/linguagens.svg", linguagens(buscar()))]:
+    u = buscar()
+    saidas = [
+        ("assets/terminal.svg", terminal(texto)),
+        ("assets/linguagens.svg", linguagens(u)),
+        ("assets/contribuicoes.svg", contribuicoes(u)),
+    ]
+    for nome, svg in saidas:
         with open(nome, "w", encoding="utf-8") as f:
             f.write(svg)

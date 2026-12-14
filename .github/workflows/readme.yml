@@ -15,8 +15,9 @@ jobs:
       - run: python3 scripts/gerar.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/terminal.svg assets/linguagens.svg
+          git add assets/terminal.svg assets/linguagens.svg assets/contribuicoes.svg
           git diff --cached --quiet || (git commit -m "atualiza cards do README" && git push)
