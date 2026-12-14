@@ -7,11 +7,11 @@
 
 </div>
 
-<img src="./terminal.svg" width="100%" alt="Terminal com meu perfil">
+<img src="./assets/terminal.svg" width="100%" alt="Terminal com meu perfil">
 
 <br>
 
-<img src="./linguagens.svg" width="100%" alt="Principais linguagens">
+<img src="./assets/linguagens.svg" width="100%" alt="Principais linguagens">
 
 <br>
 
