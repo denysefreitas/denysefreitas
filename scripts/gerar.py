@@ -57,7 +57,7 @@ def linguagens(user):
     total = sum(v for _, v in top) or 1
     s = (f'<g font-family="{SANS}" font-size="13" fill="#8b949e">'
          '<text x="21" y="36" font-weight="700" fill="#f472b6">Principais linguagens</text>'
-         '<text x="745" y="36" text-anchor="end">proporção de código</text></g>\n'
+         '<text x="745" y="36" text-anchor="end">% código</text></g>\n'
          '<clipPath id="barra"><rect x="21" y="52" width="724" height="8" rx="4"/></clipPath>\n')
     x, lista, extras = 21, "", iter(EXTRAS * 2)
     for i, (nome, v) in enumerate(top):
