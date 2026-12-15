@@ -1,4 +1,4 @@
-import json, os, urllib.request
+import json, os, re, time, urllib.request
 from html import escape
 
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
@@ -103,6 +103,25 @@ def contribuicoes(user):
 
     return moldura(184, f"{total} contribuições no último ano", s)
 
+def atualizar_cache_readme(nomes_arquivos, caminho_readme="README.md"):
+    if not os.path.exists(caminho_readme):
+        return
+    with open(caminho_readme, "r", encoding="utf-8") as f:
+        conteudo = f.read()
+
+    timestamp = int(time.time())
+    novo_conteudo = conteudo
+    for nome in nomes_arquivos:
+        novo_conteudo = re.sub(
+            rf"({re.escape(nome)})(\?v=\d+)?",
+            rf"\1?v={timestamp}",
+            novo_conteudo,
+        )
+
+    if novo_conteudo != conteudo:
+        with open(caminho_readme, "w", encoding="utf-8") as f:
+            f.write(novo_conteudo)
+
 if __name__ == "__main__":
     with open("scripts/terminal.txt", encoding="utf-8") as f:
         texto = f.read()
@@ -115,3 +134,5 @@ if __name__ == "__main__":
     for nome, svg in saidas:
         with open(nome, "w", encoding="utf-8") as f:
             f.write(svg)
+
+    atualizar_cache_readme([nome for nome, _ in saidas])
