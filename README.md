@@ -7,15 +7,15 @@
 
 </div>
 
-<img src="./assets/terminal.svg?v=1797947283" width="100%" alt="Terminal com meu perfil">
+<img src="./assets/terminal.svg?v=1798032576" width="100%" alt="Terminal com meu perfil">
 
 <br>
 
-<img src="./assets/linguagens.svg?v=1797947283" width="100%" alt="Principais linguagens">
+<img src="./assets/linguagens.svg?v=1798032576" width="100%" alt="Principais linguagens">
 
 <br>
 
-<img src="./assets/contribuicoes.svg?v=1797947283" width="100%" alt="Gráfico de contribuições">
+<img src="./assets/contribuicoes.svg?v=1798032576" width="100%" alt="Gráfico de contribuições">
 
 <br>
 
